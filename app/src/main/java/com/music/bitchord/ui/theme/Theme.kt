@@ -20,32 +20,32 @@ import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
 
-// Apple Music's signature red. No longer the primary accent, but kept for the
-// spots (Replay's rank badge) that want that specific red regardless of theme.
-val AccentRed = Color(0xFFFA2D48)
+// NightChord's violet, for the spots (Replay's rank badge) that want it
+// regardless of theme.
+val NightAccent = Color(0xFF7C5CFF)
 
 private val DarkColors = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = Color(0xFFC4B5FF),
+    onPrimary = Color(0xFF1C1147),
+    background = Color(0xFF0B0A1A),
+    onBackground = Color(0xFFF1EEFF),
+    surface = Color(0xFF121026),
+    onSurface = Color(0xFFF1EEFF),
+    surfaceVariant = Color(0xFF1E1B38),
+    onSurfaceVariant = Color(0xFFA29DC2),
+    outline = Color(0xFF322E55),
 )
 
 private val LightColors = lightColorScheme(
-    primary = Color.Black,
+    primary = Color(0xFF5B3FD6),
     onPrimary = Color.White,
-    background = Color.White,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    background = Color(0xFFFBFAFF),
+    onBackground = Color(0xFF15122B),
+    surface = Color(0xFFF4F1FF),
+    onSurface = Color(0xFF15122B),
+    surfaceVariant = Color(0xFFEAE6FB),
+    onSurfaceVariant = Color(0xFF625D80),
+    outline = Color(0xFFD9D3F2),
 )
 
 /**
@@ -65,12 +65,12 @@ private val LightColors = lightColorScheme(
  * Compose synthesises nothing, so a weight outside these falls back to the
  * nearest one listed.
  */
-val SFProDisplay = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.W400),
-    Font(R.font.sf_pro_display_regular, FontWeight.W500),
-    Font(R.font.sf_pro_display_medium, FontWeight.W600),
-    Font(R.font.sf_pro_display_semibold, FontWeight.W700),
-    Font(R.font.sf_pro_display_bold, FontWeight.W800),
+val InterDisplay = FontFamily(
+    Font(R.font.inter_display_regular, FontWeight.W400),
+    Font(R.font.inter_display_regular, FontWeight.W500),
+    Font(R.font.inter_display_medium, FontWeight.W600),
+    Font(R.font.inter_display_semibold, FontWeight.W700),
+    Font(R.font.inter_display_bold, FontWeight.W800),
 )
 
 /*
@@ -92,19 +92,19 @@ private val BitChordTypography = Typography(
     bodyMedium = TextStyle(fontWeight = FontWeight.W400, fontSize = 14.sp, letterSpacing = 0.3.sp),
     labelMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 12.sp, letterSpacing = 0.25.sp),
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp, letterSpacing = 0.3.sp),
-).withFamily(SFProDisplay)
+).withFamily(InterDisplay)
 
 /**
- * SF Pro Display as the app first shipped it, before [SFProDisplay] moved every
+ * SF Pro Display as the app first shipped it, before [InterDisplay] moved every
  * weight a cut lighter: each weight draws its own cut, Heavy included. Kept for
  * [AppFont.LEGACY].
  */
-val SFProDisplayLegacy = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.W400),
-    Font(R.font.sf_pro_display_medium, FontWeight.W500),
-    Font(R.font.sf_pro_display_semibold, FontWeight.W600),
-    Font(R.font.sf_pro_display_bold, FontWeight.W700),
-    Font(R.font.sf_pro_display_heavy, FontWeight.W800),
+val InterDisplayLegacy = FontFamily(
+    Font(R.font.inter_display_regular, FontWeight.W400),
+    Font(R.font.inter_display_medium, FontWeight.W500),
+    Font(R.font.inter_display_semibold, FontWeight.W600),
+    Font(R.font.inter_display_bold, FontWeight.W700),
+    Font(R.font.inter_display_heavy, FontWeight.W800),
 )
 
 // Heavy, tight typography — the original scale [AppFont.LEGACY] restores.
@@ -118,7 +118,7 @@ private val LegacyTypography = Typography(
     bodyMedium = TextStyle(fontWeight = FontWeight.W400, fontSize = 14.sp),
     labelMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 12.sp),
     labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 11.sp),
-).withFamily(SFProDisplayLegacy)
+).withFamily(InterDisplayLegacy)
 
 /**
  * Vazirmatn for Persian UI, where SF Pro Display lacks Arabic-script glyphs.

@@ -406,11 +406,11 @@ private fun drawHeader(
     val brand = type.heading(46f, 0xE6FFFFFF.toInt()).apply {
         textAlign = Paint.Align.RIGHT
     }
-    canvas.drawText("BitChord", POSTER_W - MARGIN, 132f, brand)
+    canvas.drawText("NightChord", POSTER_W - MARGIN, 132f, brand)
     // The mark, to the left of the word, exactly as the story header and the
     // card carry it. Without it the one artefact of this app that ends up in
     // somebody else's chat was the only place the logo didn't appear.
-    val wordWidth = brand.measureText("BitChord")
+    val wordWidth = brand.measureText("NightChord")
     drawLogo(canvas, context, POSTER_W - MARGIN - wordWidth - LOGO_GAP, 132f)
 
     val credit = listOfNotNull(
@@ -731,15 +731,15 @@ internal class Fonts(context: Context) {
     private val isPersian = context.resources.configuration.locales.get(0)?.language == "fa"
     private val heavy = font(
         context,
-        if (isPersian) R.font.vazirmatn_extrabold else R.font.sf_pro_display_heavy,
+        if (isPersian) R.font.vazirmatn_extrabold else R.font.inter_display_heavy,
     ) ?: Typeface.DEFAULT_BOLD
     private val semibold = font(
         context,
-        if (isPersian) R.font.vazirmatn_semibold else R.font.sf_pro_display_semibold,
+        if (isPersian) R.font.vazirmatn_semibold else R.font.inter_display_semibold,
     ) ?: Typeface.DEFAULT_BOLD
     private val regular = font(
         context,
-        if (isPersian) R.font.vazirmatn_regular else R.font.sf_pro_display_regular,
+        if (isPersian) R.font.vazirmatn_regular else R.font.inter_display_regular,
     ) ?: Typeface.DEFAULT
 
     fun heading(size: Float, color: Int) = paint(heavy, size, color)

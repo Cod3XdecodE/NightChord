@@ -30,6 +30,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.bitchord.NightChordFeatures
 import com.music.bitchord.R
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.scrobbling.ResonanceManager
@@ -126,7 +127,7 @@ fun AccountAndScrobblingScreen(
             }
         }
 
-        SettingsGroup(
+        if (NightChordFeatures.SPOTIFY) SettingsGroup(
             header = stringResource(R.string.spotify),
             footer = stringResource(R.string.spotify_connect_subtitle),
         ) {
@@ -150,7 +151,7 @@ fun AccountAndScrobblingScreen(
             }
         }
 
-        SettingsGroup(
+        if (NightChordFeatures.DISCORD) SettingsGroup(
             header = stringResource(R.string.rich_presence),
             footer = stringResource(R.string.rich_presence_footer),
         ) {

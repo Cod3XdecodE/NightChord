@@ -83,7 +83,9 @@ object AppUpdateChecker {
      * releases only through GitHub's redirect for a transferred repo, which
      * lasts as long as no new repo takes that old name.
      */
-    private const val RELEASE_REPO = "TeamBitChord/BitChord"
+    // NightChord: empty until the fork publishes releases, which turns the check off.
+    // Never BitChord's repo: its APKs are another package, signed with another key.
+    private const val RELEASE_REPO = ""
 
     private fun releasesUrl(repo: String) = "https://api.github.com/repos/$repo/releases"
     private fun latestReleaseUrl(repo: String) = "${releasesUrl(repo)}/latest"
@@ -120,6 +122,7 @@ object AppUpdateChecker {
 
     suspend fun check() = withContext(Dispatchers.IO) {
         runCatching {
+            if (RELEASE_REPO.isEmpty()) return@runCatching
             val prefix = BuildConfig.UPDATE_APK_PREFIX
             val abis = Build.SUPPORTED_ABIS.toList()
             val isTv = prefix == TV_APK_PREFIX

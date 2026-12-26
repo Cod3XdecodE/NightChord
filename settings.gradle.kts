@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BitChord"
+rootProject.name = "NightChord"
 include(":shared")
 include(":sharedUi")
 
@@ -39,8 +39,8 @@ val androidSdk: String? = file("local.properties")
 
 if (androidSdk != null && file(androidSdk).isDirectory) {
     include(":app")
-    include(":tv")
-    include(":wearos")
+    // NightChord is phone-only: tv/ and wearos/ stay in the tree so upstream merges
+    // cleanly, but are not built. (:app still compiles wearos/protocol.)
 } else {
     logger.lifecycle("No Android SDK found — building the desktop targets only.")
 }

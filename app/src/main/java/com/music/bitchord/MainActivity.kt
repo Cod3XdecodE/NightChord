@@ -4035,7 +4035,11 @@ private fun BitChordApp(
                                     // does nothing; see [onBrowseLongPress].
                                     onShelfItemLongPress = onBrowseLongPress,
                                     onNewPlaylist = { creatingPlaylist = true },
-                                    onImportSpotifyPlaylist = { showSpotifyImportDialog = true },
+                                    onImportSpotifyPlaylist = if (NightChordFeatures.SPOTIFY) {
+                                        { showSpotifyImportDialog = true }
+                                    } else {
+                                        null
+                                    },
                                     onShowAll = { shelf -> navigator.push(AppRoute.LibraryShowAll(shelf)) },
                                     replay = {
                                         LibraryReplayEntry(

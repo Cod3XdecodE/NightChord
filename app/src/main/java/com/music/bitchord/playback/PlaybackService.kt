@@ -9326,6 +9326,7 @@ class PlaybackService : MediaLibraryService() {
      * the socket every time the user typed a character into a button label.
      */
     private fun observeDiscord() {
+        if (!com.music.bitchord.NightChordFeatures.DISCORD) return
         scope.launch {
             combine(
                 AppSettings.discordToken,

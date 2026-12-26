@@ -644,7 +644,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         /** The longest a single call waits out a cooldown before giving up on this addon. */
         private const val MAX_CALL_WAIT_MS = 8_000L
 
-        private val USER_AGENT = "BitChord/v${com.music.bitchord.BuildConfig.VERSION_NAME}"
+        private val USER_AGENT = "NightChord/v${com.music.bitchord.BuildConfig.VERSION_NAME}"
 
         /**
          * What [probeSearch] asks for. Deliberately an ordinary word rather
