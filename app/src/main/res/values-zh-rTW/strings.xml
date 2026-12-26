@@ -1526,6 +1526,8 @@
     <string name="show_total_duration_subtitle">顯示歌曲的完整長度，而非剩餘時間</string>
     <string name="sleep_timer_fade_out">暫停前淡出</string>
     <string name="sleep_timer_fade_out_subtitle">在最後 30 秒內逐漸降低音量</string>
+    <string name="sleep_night_mode">夜間模式</string>
+    <string name="sleep_night_mode_subtitle">睡眠計時器執行時調暗螢幕，並在結束前逐漸降低音量</string>
     <string name="disable_spotify_canvas">停用 Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">永不使用 Spotify Canvas。動態封面會改由其他來源提供</string>
     <plurals name="queue_removed_count">

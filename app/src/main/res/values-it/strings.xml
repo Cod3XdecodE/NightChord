@@ -1488,6 +1488,8 @@
     <string name="show_total_duration_subtitle">Mostra la durata completa del brano invece del tempo rimanente</string>
     <string name="sleep_timer_fade_out">Dissolvenza prima della pausa</string>
     <string name="sleep_timer_fade_out_subtitle">Abbassa gradualmente il volume negli ultimi 30 secondi</string>
+    <string name="sleep_night_mode">Modalità notte</string>
+    <string name="sleep_night_mode_subtitle">Con il timer attivo, oscura lo schermo e abbassa lentamente il volume verso la fine</string>
     <string name="disable_spotify_canvas">Disattiva Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">Non usare mai Spotify Canvas. Le copertine animate arrivano dalle altre fonti</string>
     <plurals name="queue_removed_count">

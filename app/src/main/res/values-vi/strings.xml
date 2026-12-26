@@ -1466,6 +1466,8 @@
     <string name="show_total_duration_subtitle">Hiện toàn bộ thời lượng bài hát thay vì thời gian còn lại</string>
     <string name="sleep_timer_fade_out">Giảm dần âm lượng trước khi tạm dừng</string>
     <string name="sleep_timer_fade_out_subtitle">Giảm âm lượng từ từ trong 30 giây cuối</string>
+    <string name="sleep_night_mode">Chế độ ban đêm</string>
+    <string name="sleep_night_mode_subtitle">Khi hẹn giờ ngủ đang chạy, làm tối màn hình và giảm dần âm lượng về cuối</string>
     <string name="disable_spotify_canvas">Tắt Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">Không bao giờ dùng Spotify Canvas. Ảnh bìa động sẽ lấy từ các nguồn khác</string>
     <plurals name="queue_removed_count">

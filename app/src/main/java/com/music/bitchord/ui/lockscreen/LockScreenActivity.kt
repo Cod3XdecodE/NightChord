@@ -125,8 +125,15 @@ class LockScreenActivity : ComponentActivity() {
                     onToggleTorch = ::toggleTorch,
                     onOpenApp = ::openApp,
                 )
+                com.music.bitchord.ui.components.NightDim(window)
             }
         }
+    }
+
+    /** A touch lifts night mode's dimming for a moment. */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.music.bitchord.ui.components.NightScreen.wake()
     }
 
     override fun onStart() {

@@ -520,10 +520,17 @@ class MainActivity : AppCompatActivity() {
                         windowHeight = maxHeight,
                         appBackdrop = appBackdrop,
                     )
+                    com.music.bitchord.ui.components.NightDim(window)
                 }
                 }
             }
         }
+    }
+
+    /** A touch lifts night mode's dimming for a moment. */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.music.bitchord.ui.components.NightScreen.wake()
     }
 
     /**

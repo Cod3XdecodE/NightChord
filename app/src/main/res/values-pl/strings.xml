@@ -1589,6 +1589,8 @@
     <string name="show_total_duration_subtitle">Pokazuje pełną długość utworu zamiast pozostałego czasu</string>
     <string name="sleep_timer_fade_out">Wyciszanie przed pauzą</string>
     <string name="sleep_timer_fade_out_subtitle">Stopniowo ścisza dźwięk przez ostatnie 30 sekund</string>
+    <string name="sleep_night_mode">Tryb nocny</string>
+    <string name="sleep_night_mode_subtitle">Gdy działa wyłącznik czasowy, przyciemnia ekran i pod koniec powoli ścisza dźwięk</string>
     <string name="disable_spotify_canvas">Wyłącz Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">Nigdy nie używaj Spotify Canvas. Animowane okładki pochodzą z innych źródeł</string>
     <plurals name="queue_removed_count">

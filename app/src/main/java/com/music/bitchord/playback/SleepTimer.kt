@@ -1,7 +1,9 @@
 package com.music.bitchord.playback
 
 import android.os.SystemClock
+import com.music.bitchord.data.settings.AppSettings
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
 /**
@@ -90,5 +92,34 @@ object SleepTimer {
         if (!fadeOutEnabled || remainingMs >= fadeDurationMs) return 1f
         if (remainingMs <= 0L || fadeDurationMs <= 0L) return 0f
         return (remainingMs.toFloat() / fadeDurationMs.toFloat()).coerceIn(0f, 1f)
+    }
+
+    /** The longest stretch night mode spends easing the volume down. */
+    const val NIGHT_FADE_MS = 10 * 60_000L
+
+    /** How far night mode has turned the music down when the final fade takes over. */
+    private const val NIGHT_FLOOR_DB = -12f
+
+    /**
+     * Night mode's gain right now: 1 unless it is on and a timed sleep is near its end.
+     * Read on the audio thread, inside each player's loudness stage rather than through
+     * `player.volume`, which the crossfade rewrites at every track change.
+     */
+    fun nightGain(): Float {
+        if (!AppSettings.sleepNightMode.value) return 1f
+        val remaining = remainingMs() ?: return 1f
+        val total = (minutes.value ?: return 1f) * 60_000L
+        return nightGainAt(remaining, total)
+    }
+
+    /**
+     * Even steps in decibels, which is what sounds even, over the last [NIGHT_FADE_MS]
+     * or the last half of a shorter timer.
+     */
+    fun nightGainAt(remainingMs: Long, totalMs: Long): Float {
+        val window = minOf(NIGHT_FADE_MS, totalMs / 2)
+        if (window <= 0L || remainingMs >= window) return 1f
+        val progress = 1f - remainingMs.coerceAtLeast(0L).toFloat() / window
+        return 10f.pow(NIGHT_FLOOR_DB * progress / 20f)
     }
 }

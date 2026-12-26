@@ -822,8 +822,8 @@ class PlaybackService : MediaLibraryService() {
      * Paired to the players through [activeFilter]'s role rather than tracked
      * as roles of their own: see [activeLoudness].
      */
-    private val loudnessA = LoudnessProcessor().apply { gainFor = ::loudnessGainFor }
-    private val loudnessB = LoudnessProcessor().apply { gainFor = ::loudnessGainFor }
+    private val loudnessA = LoudnessProcessor().apply { gainFor = { loudnessGainFor(it) * SleepTimer.nightGain() } }
+    private val loudnessB = LoudnessProcessor().apply { gainFor = { loudnessGainFor(it) * SleepTimer.nightGain() } }
     private val karaokeA = KaraokeProcessor()
     private val karaokeB = KaraokeProcessor()
     private val karaokeMasks by lazy { KaraokeMasks(this) }
@@ -8408,7 +8408,8 @@ class PlaybackService : MediaLibraryService() {
                 // cancelled or reset would cut into a fade it is running.
                 var faded: ExoPlayer? = null
                 try {
-                    val fadeDurationMs = if (AppSettings.sleepTimerFadeOut.value) SleepTimer.FADE_OUT_DURATION_MS else 0L
+                    val fadeOut = AppSettings.sleepTimerFadeOut.value || AppSettings.sleepNightMode.value
+                    val fadeDurationMs = if (fadeOut) SleepTimer.FADE_OUT_DURATION_MS else 0L
                     val totalRemaining = deadline - SystemClock.elapsedRealtime()
                     val waitBeforeFade = (totalRemaining - fadeDurationMs).coerceAtLeast(0L)
                     if (waitBeforeFade > 0) delay(waitBeforeFade)

@@ -68,4 +68,22 @@ class SleepTimerTest {
     fun `sleep pause tolerates a torn-down service`() {
         assertEquals(null, sleepPauseTarget(null, null))
     }
+
+    @Test
+    fun `night mode eases down over the last ten minutes only`() {
+        val hour = 60 * 60_000L
+        assertEquals(1f, SleepTimer.nightGainAt(hour, hour), 0.001f)
+        assertEquals(1f, SleepTimer.nightGainAt(SleepTimer.NIGHT_FADE_MS, hour), 0.001f)
+        // -6 dB halfway, -12 dB at the end.
+        assertEquals(0.501f, SleepTimer.nightGainAt(SleepTimer.NIGHT_FADE_MS / 2, hour), 0.001f)
+        assertEquals(0.251f, SleepTimer.nightGainAt(0L, hour), 0.001f)
+    }
+
+    @Test
+    fun `a short night timer starts at full volume`() {
+        val fiveMinutes = 5 * 60_000L
+        assertEquals(1f, SleepTimer.nightGainAt(fiveMinutes, fiveMinutes), 0.001f)
+        assertEquals(1f, SleepTimer.nightGainAt(fiveMinutes / 2, fiveMinutes), 0.001f)
+        assertEquals(0.251f, SleepTimer.nightGainAt(0L, fiveMinutes), 0.001f)
+    }
 }

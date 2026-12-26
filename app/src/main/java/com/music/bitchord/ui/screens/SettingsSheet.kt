@@ -250,6 +250,7 @@ fun SettingsScreen(
     val automixSameAlbum by AppSettings.automixSameAlbum.collectAsStateWithLifecycle()
     val skipSilence by AppSettings.skipSilence.collectAsStateWithLifecycle()
     val smartTrackBuffering by AppSettings.smartTrackBuffering.collectAsStateWithLifecycle()
+    val sleepNightMode by AppSettings.sleepNightMode.collectAsStateWithLifecycle()
     val sleepTimerFadeOut by AppSettings.sleepTimerFadeOut.collectAsStateWithLifecycle()
     val dolbyAtmos by AppSettings.dolbyAtmos.collectAsStateWithLifecycle()
     val directSourceStream by AppSettings.directSourceStream.collectAsStateWithLifecycle()
@@ -1105,6 +1106,21 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setSleepTimerFadeOut(!sleepTimerFadeOut) },
+                )
+            }
+            val sleepNightModeTitle = stringResource(R.string.sleep_night_mode)
+            row(sleepNightModeTitle, "night", "sleep", "timer", "dim") {
+                SettingsRow(
+                    icon = SfIcons.SleepTimer,
+                    title = sleepNightModeTitle,
+                    subtitle = stringResource(R.string.sleep_night_mode_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = sleepNightMode,
+                            onCheckedChange = AppSettings::setSleepNightMode,
+                        )
+                    },
+                    onClick = { AppSettings.setSleepNightMode(!sleepNightMode) },
                 )
             }
             val autoPlayOnBluetoothConnectionTitle = stringResource(R.string.auto_play_on_bluetooth_connection)

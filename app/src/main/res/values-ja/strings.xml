@@ -1527,6 +1527,8 @@
     <string name="show_total_duration_subtitle">残り時間の代わりに曲の長さを表示します</string>
     <string name="sleep_timer_fade_out">一時停止前にフェードアウト</string>
     <string name="sleep_timer_fade_out_subtitle">最後の30秒で音量を徐々に下げます</string>
+    <string name="sleep_night_mode">ナイトモード</string>
+    <string name="sleep_night_mode_subtitle">スリープタイマーの作動中は画面を暗くし、終了に向けて音量をゆっくり下げます</string>
     <string name="disable_spotify_canvas">Spotify Canvasを無効にする</string>
     <string name="disable_spotify_canvas_subtitle">Spotify Canvasを使用しません。アニメーションアートワークは他のソースから取得します</string>
     <plurals name="queue_removed_count">

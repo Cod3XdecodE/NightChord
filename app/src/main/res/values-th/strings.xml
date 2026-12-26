@@ -1532,6 +1532,8 @@
     <string name="show_total_duration_subtitle">แสดงความยาวเต็มของเพลงแทนเวลาที่เหลือ</string>
     <string name="sleep_timer_fade_out">ค่อยๆ ลดเสียงก่อนหยุดชั่วคราว</string>
     <string name="sleep_timer_fade_out_subtitle">ค่อยๆ ลดระดับเสียงในช่วง 30 วินาทีสุดท้าย</string>
+    <string name="sleep_night_mode">โหมดกลางคืน</string>
+    <string name="sleep_night_mode_subtitle">ขณะตั้งเวลาปิด จะหรี่หน้าจอและค่อยๆ ลดเสียงเมื่อใกล้หมดเวลา</string>
     <string name="disable_spotify_canvas">ปิดใช้ Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">ไม่ใช้ Spotify Canvas เลย ภาพปกเคลื่อนไหวจะมาจากแหล่งอื่นแทน</string>
     <plurals name="queue_removed_count">

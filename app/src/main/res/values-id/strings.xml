@@ -1526,6 +1526,8 @@
     <string name="show_total_duration_subtitle">Menampilkan durasi penuh lagu, bukan sisa waktu</string>
     <string name="sleep_timer_fade_out">Pelankan sebelum jeda</string>
     <string name="sleep_timer_fade_out_subtitle">Menurunkan volume perlahan selama 30 detik terakhir</string>
+    <string name="sleep_night_mode">Mode malam</string>
+    <string name="sleep_night_mode_subtitle">Saat timer tidur berjalan, meredupkan layar dan menurunkan volume perlahan menjelang akhir</string>
     <string name="disable_spotify_canvas">Nonaktifkan Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">Jangan pernah gunakan Spotify Canvas. Sampul animasi berasal dari sumber lain</string>
     <plurals name="queue_removed_count">

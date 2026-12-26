@@ -691,6 +691,13 @@ private fun SleepTimerPicker(palette: ArtworkPalette, onBack: () -> Unit) {
             onClick = { AppSettings.setSleepTimerFadeOut(!fadeOut) },
             iconTint = palette.accent,
         )
+        val nightMode by AppSettings.sleepNightMode.collectAsStateWithLifecycle()
+        IosMenuRow(
+            label = stringResource(R.string.sleep_night_mode),
+            icon = if (nightMode) SfIcons.Check else null,
+            onClick = { AppSettings.setSleepNightMode(!nightMode) },
+            iconTint = palette.accent,
+        )
 
         if (chosen != null || afterTrack) {
             ActionRow(SfIcons.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {

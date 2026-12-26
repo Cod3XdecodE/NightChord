@@ -1387,6 +1387,8 @@
     <string name="resonance_threshold_subtitle">Scrobbla när så här mycket av spåret har spelats</string>
     <string name="sleep_timer_fade_out">Tona ut innan paus</string>
     <string name="sleep_timer_fade_out_subtitle">Sänker volymen gradvis under de sista 30 sekunderna</string>
+    <string name="sleep_night_mode">Nattläge</string>
+    <string name="sleep_night_mode_subtitle">Dämpar skärmen när insomningstimern är igång och sänker volymen långsamt mot slutet</string>
     <string name="disable_spotify_canvas">Inaktivera Spotify Canvas</string>
     <string name="disable_spotify_canvas_subtitle">Använd aldrig Spotify Canvas. Animerade omslag hämtas från de andra källorna i stället</string>
     <string name="lyrics_share_canvas">Canvas</string>

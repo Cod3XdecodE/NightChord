@@ -1549,6 +1549,8 @@
     <string name="show_total_duration_subtitle">Zeigt die volle Länge des Songs statt der Restzeit</string>
     <string name="sleep_timer_fade_out">Vor dem Pausieren ausblenden</string>
     <string name="sleep_timer_fade_out_subtitle">Senkt die Lautstärke in den letzten 30 Sekunden langsam ab</string>
+    <string name="sleep_night_mode">Nachtmodus</string>
+    <string name="sleep_night_mode_subtitle">Dunkelt bei laufendem Sleep-Timer den Bildschirm ab und senkt die Lautstärke gegen Ende langsam</string>
     <string name="disable_spotify_canvas">Spotify Canvas deaktivieren</string>
     <string name="disable_spotify_canvas_subtitle">Spotify Canvas nie verwenden. Animierte Cover kommen dann aus den anderen Quellen</string>
     <plurals name="queue_removed_count">

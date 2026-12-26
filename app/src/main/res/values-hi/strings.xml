@@ -1549,6 +1549,8 @@
     <string name="show_total_duration_subtitle">बचे हुए समय की जगह गाने की पूरी अवधि दिखाता है</string>
     <string name="sleep_timer_fade_out">रोकने से पहले आवाज़ धीमी करें</string>
     <string name="sleep_timer_fade_out_subtitle">आख़िरी 30 सेकंड में आवाज़ धीरे-धीरे कम करता है</string>
+    <string name="sleep_night_mode">नाइट मोड</string>
+    <string name="sleep_night_mode_subtitle">स्लीप टाइमर चलने पर स्क्रीन मंद करता है और अंत की ओर आवाज़ धीरे-धीरे कम करता है</string>
     <string name="disable_spotify_canvas">Spotify Canvas बंद करें</string>
     <string name="disable_spotify_canvas_subtitle">Spotify Canvas कभी इस्तेमाल न करें। एनिमेटेड कवर बाकी स्रोतों से आएँगे</string>
     <plurals name="queue_removed_count">
